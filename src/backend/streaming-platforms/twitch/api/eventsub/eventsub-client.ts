@@ -1175,6 +1175,22 @@ class TwitchEventSubClient {
                         }
                         break;
 
+                    case "gifted_drops_summary":
+                        TwitchEventHandlers.giftSub.triggerGiftedDropsSummary(
+                            event.chatterIsAnonymous ? "An Anonymous Gifter" : event.chatterDisplayName,
+                            event.chatterName,
+                            event.chatterId,
+                            event.chatterIsAnonymous,
+                            event.recipientCount
+                        );
+                        break;
+
+                    case "unknown":
+                        // A notice type Twurple doesn't know yet. Log it where people can see it, so new
+                        // Twitch features don't disappear silently.
+                        this.logger.warn(`Unhandled EventSub chat notification type: ${event.noticeType}`, JSON.stringify(event.rawPayload));
+                        break;
+
                     default:
                         this.logger.debug(`Unknown EventSub chat notification type: ${event.type}. Metadata:`, event);
                         break;

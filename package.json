@@ -68,6 +68,7 @@
         "@seald-io/nedb": "^4.0.4",
         "@tursodatabase/database": "^0.6.1",
         "@twurple/chat": "^8.2.0",
+        "@twurple/eventsub-base": "file:vendor/twurple-eventsub-base-8.2.0-gifted-drops.tgz",
         "@twurple/eventsub-ws": "^8.2.0",
         "@types/tinycolor2": "^1.4.6",
         "@vueuse/core": "^14.3.0",
@@ -141,7 +142,8 @@
         "yargs-parser": "^21.1.1"
     },
     "overrides": {
-        "appdmg": "github:SReject/node-appdmg#1f5eaeb054a74ec917db7c75a8619b6d009f0f73"
+        "appdmg": "github:SReject/node-appdmg#1f5eaeb054a74ec917db7c75a8619b6d009f0f73",
+        "@twurple/eventsub-base": "$@twurple/eventsub-base"
     },
     "optionalDependencies": {
         "@dennisrijsdijk/electron-installer-redhat": "^3.5.0",

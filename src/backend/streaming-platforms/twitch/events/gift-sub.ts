@@ -27,6 +27,33 @@ export function triggerCommunitySubGift(
     communitySubCache.set<CommunityGiftSubCache>(communityGiftId, { subCount, giftReceivers: [] });
 }
 
+/**
+ * Twitch sends one `gifted_drops_summary` chat notification for a "Gift 'Em All" instead of a
+ * `community_sub_gift` followed by one `sub_gift` per recipient, so there is nothing to count down.
+ * Fire the Community Subs Gifted event straight away. Twitch does not say who received the subs.
+ */
+export function triggerGiftedDropsSummary(
+    gifterDisplayName: string,
+    gifterUserName: string,
+    gifterUserId: string,
+    isAnonymous: boolean,
+    recipientCount: number
+): void {
+    logger.info(`${isAnonymous ? "An Anonymous Gifter" : gifterDisplayName} gifted ${recipientCount} subs with Gift 'Em All`);
+
+    void EventManager.triggerEvent("twitch", "community-subs-gifted", {
+        username: gifterUserName,
+        userId: gifterUserId,
+        userDisplayName: gifterDisplayName,
+        subCount: recipientCount,
+        // Twitch does not include the tier in this notification, so assume Tier 1.
+        subPlan: "1000",
+        isAnonymous,
+        gifterUsername: gifterDisplayName,
+        giftReceivers: [] as CommunityGiftSubRecipient[]
+    });
+}
+
 export async function triggerSubGift(
     gifterDisplayName: string,
     gifterUserName: string,
