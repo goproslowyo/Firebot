@@ -34,5 +34,12 @@ Twitch. The release DMG is the official `firebot-v5.67.0-macos-arm64.dmg` with o
 - `node_modules/@twurple/eventsub-base/`
 
 The asar is repacked with `--unpack "**/@tursodatabase/**/*.node"`, `ElectronAsarIntegrity` in
-`Info.plist` is set to the new header's SHA-256, and the app is re-signed ad hoc
-(`codesign --force --deep --sign -`), like the official build.
+`Info.plist` is set to the new header's SHA-256, and the app is re-signed ad hoc:
+
+    codesign --force --deep --sign - Firebot.app
+    codesign --force --sign - --identifier Electron --preserve-metadata=entitlements,flags,runtime Firebot.app
+
+The second line gives the app the official build's signing identifier, `Electron`. macOS ties the
+Local Network permission to it: v5.67.0-giftfix.1 was signed as `com.electron.firebot`, so macOS
+blocked it from reaching OBS on another computer, while System Settings still showed Firebot as
+allowed. Fixed in v5.67.0-giftfix.2.
